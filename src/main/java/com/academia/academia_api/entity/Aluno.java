@@ -9,6 +9,10 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import java.util.List;
+import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 @Entity
 @Table(name = "alunos")
@@ -31,6 +35,11 @@ public class Aluno {
     @Pattern(regexp = "^[0-9]{11}$")
     @Column(nullable = false, unique = true)
     private String cpf;
+
+    @OneToMany(mappedBy = "aluno", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Treino> treinos;
+    
 
     public Aluno() {
     }
@@ -67,5 +76,9 @@ public class Aluno {
 
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    public List<Treino> getTreinos(){
+        return treinos;
     }
 }

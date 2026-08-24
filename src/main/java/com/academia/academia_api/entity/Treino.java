@@ -9,10 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 @Table(name = "treinos")
 public class Treino {
 
-    // Para não criar uma coluna no banco
-     @OneToMany(mappedBy = "treino")
-    private List<TreinoExercicio> itens;
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,6 +23,10 @@ public class Treino {
     @ManyToOne //	Define que vários Exercicio apontam para um Aluno
     @JoinColumn(name = "aluno_id", nullable = false) // Nome da coluna FK no banco
     private Aluno aluno;
+
+    
+    @OneToMany(mappedBy = "treino", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TreinoExercicio> itens;
 
 
     public Treino(){
@@ -69,6 +70,7 @@ public class Treino {
 	public List<TreinoExercicio> getItens() {
 		return itens;
 	}
+
 
 
 }
