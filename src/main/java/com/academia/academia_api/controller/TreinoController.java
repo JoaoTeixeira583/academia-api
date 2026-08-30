@@ -59,6 +59,11 @@ public class TreinoController {
                   .map(ResponseEntity::ok)
                    .orElseThrow(() -> new RecursoNaoEncontradoException("Treino não encontrado"));
         }
+
+        @GetMapping("/aluno/{alunoId}")
+          public ResponseEntity<List<Treino>> listarPorAluno(@PathVariable Long alunoId){
+            return ResponseEntity.ok(treinoRepository.findByAlunoId(alunoId));
+          }
         
           @PutMapping("/{id}")
             public ResponseEntity<Treino> atualizar(
